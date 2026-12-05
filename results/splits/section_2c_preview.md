@@ -1,6 +1,6 @@
 # Section 2(c) — Pre-split boundary investigation
 
-**Status: PREVIEW ONLY.** No raw records were modified, no rows removed, and no final train/validation assignments made.
+**Status: PREVIEW ONLY.** No modifications made!
 The values below come from locally loaded, feature-aligned CSVs; they are not publisher statistics.
 
 ## Shared feature mapping (candidate v0.1)

@@ -1,0 +1,129 @@
+{
+  "source": "CICIDS2017",
+  "classifier": "Random Forest",
+  "features": [
+    "duration_seconds",
+    "forward_packets",
+    "backward_packets"
+  ],
+  "positive_label": 1,
+  "fit_seconds": 77.48028369998792,
+  "training_rows": 1583236,
+  "training_attacks": 306180,
+  "threshold": 0.3941369047619048,
+  "validation": {
+    "rows": 440132,
+    "positive_rows": 82472,
+    "positive_fraction": 0.1873801495914862,
+    "random_AP": 0.1873801495914862,
+    "precision": 0.7980957682450219,
+    "recall": 0.8344529052284412,
+    "false_positive_rate": 0.04867751495834032,
+    "AP": 0.9126367754282101,
+    "AUROC": 0.977519689425012,
+    "confusion_matrix": [
+      [
+        340250,
+        17410
+      ],
+      [
+        13653,
+        68819
+      ]
+    ]
+  },
+  "tests": {
+    "UNSW-NB15": {
+      "rows": 82332,
+      "positive_rows": 45332,
+      "positive_fraction": 0.5506000097167566,
+      "random_AP": 0.5506000097167566,
+      "precision": 0.4696969696969697,
+      "recall": 0.004103061854760434,
+      "false_positive_rate": 0.005675675675675676,
+      "AP": 0.7129675474482817,
+      "AUROC": 0.7006508790401628,
+      "confusion_matrix": [
+        [
+          36790,
+          210
+        ],
+        [
+          45146,
+          186
+        ]
+      ]
+    },
+    "CICIDS2017": {
+      "rows": 628974,
+      "positive_rows": 126731,
+      "positive_fraction": 0.2014884558026246,
+      "random_AP": 0.2014884558026246,
+      "precision": 0.7950642905481615,
+      "recall": 0.6952758204385667,
+      "false_positive_rate": 0.04522113797504395,
+      "AP": 0.8400491813968023,
+      "AUROC": 0.9490452237116062,
+      "confusion_matrix": [
+        [
+          479531,
+          22712
+        ],
+        [
+          38618,
+          88113
+        ]
+      ]
+    },
+    "TON_IoT": {
+      "rows": 30104,
+      "positive_rows": 22770,
+      "positive_fraction": 0.7563778899813978,
+      "random_AP": 0.7563778899813978,
+      "precision": 0.8579346557759626,
+      "recall": 0.12916117698726395,
+      "false_positive_rate": 0.06640305426779383,
+      "AP": 0.7971098539276352,
+      "AUROC": 0.5209913932845247,
+      "confusion_matrix": [
+        [
+          6847,
+          487
+        ],
+        [
+          19829,
+          2941
+        ]
+      ]
+    }
+  },
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "score_sha256": "d38ed0b2c38cbdaaf5910b4372a81433a0c43f6bc2e9d65351addb5e2ce5e58e",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}

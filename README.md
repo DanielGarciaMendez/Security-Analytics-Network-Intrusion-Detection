@@ -5,7 +5,7 @@
 ## Project Goal
 Can a machine-learning model trained to detect attacks in one network dataset also detect attacks in other network environments?
 
-We are going to train a **Random Forest** model on **UNSW-NB15** and evaluate it on held-out UNSW-NB15 records, **CICIDS2017**, and **TON_IoT**. We will also compare **XGBoost** in the final project. Our main comparison changes the **test dataset**, and our primary metric is **AUROC**.
+We train **Random Forest** and **XGBoost** on the same **UNSW-NB15** training rows and evaluate both on the official UNSW-NB15 test set, **CICIDS2017**, and **TON_IoT**. The experimental variable is the **test dataset**, and the primary metric is **AUROC**.
 
 
 ## Dataset Download and Reproducibility
@@ -62,7 +62,7 @@ run this command in a separate workspace without the published score archive:
 It runs the checkpoint audit, feature alignment, final splits, Random Forest,
 course checker, and report generation, in that order. It writes `split.csv.gz`
 at the repository root and `results/baseline/test_scores_legacy.csv.gz`. It rebuilds generated results and
-the saved model; raw CSVs remain unchanged. XGBoost is not implemented yet.
+the saved Random Forest model. The separate XGBoost evaluation is described below.
 
 The remaining commands below run individual stages or optional investigations.
 
@@ -175,6 +175,50 @@ Regenerate the figure and its caption from the saved final checker output:
 See the [AUROC plot](results/final_checkpoint/auroc_comparison.png),
 [caption and finding](results/final_checkpoint/figure_caption.md), and
 [figure summary](results/final_checkpoint/figure_summary.md).
+
+## XGBoost cross-dataset comparison
+
+From the repository root, use the locked environment and the existing aligned
+data, split, and Random Forest scores. Run:
+
+```powershell
+.\.venv\Scripts\python.exe src\train_xgboost_project11.py
+.\.venv\Scripts\python.exe src\summarize_xgboost_project11.py --checker 'check_final_checkpoint.py'
+```
+
+Use the actual path to the checker if it is stored outside the repository.
+The second command runs the checker with AUROC, the UNSW-NB15 official test
+reference, and the `lower` direction. It saves the
+[complete checker output](results/xgboost/final_checker_output.txt).
+Omit `--checker` to reuse a completed checker log for the same scores, or use
+`--without-checker` to generate a point-estimate comparison.
+
+The XGBoost run fits only UNSW-NB15 training rows and chooses its threshold
+only on the same UNSW-NB15 validation rows. The run writes
+`scores_xgboost.csv.gz` and `scores_with_xgboost.csv.gz`. See the
+[comparison and presentation takeaway](results/xgboost/results_summary.md),
+[run metadata](results/xgboost/run_metadata.json), and
+[comparison figure](results/xgboost/model_comparison.png).
+
+## Round-robin evaluation
+
+Each classifier is fit independently on UNSW-NB15, CICIDS2017, and TON_IoT.
+Every fit scores the same three held-out destination cohorts with its own
+source-validation threshold. UNSW-NB15 retains its historical partitions.
+The external datasets use seed-42 group splits based on exact aligned feature
+triples. Development rows matching any fixed test triple are excluded.
+
+See the [design and counts](results/round_robin/experiment_design.md),
+[leakage audit](results/round_robin/leakage_report.md), and
+[reproduction commands](results/round_robin/reproduce_round_robin.md).
+The [comparison and presentation findings](results/round_robin/results_summary.md)
+show the six models and 18 test cells. The new external test cohorts differ
+from those in the original checkpoint. Both classifiers scored lower on every
+external destination than on their own in-domain cohort. XGBoost had higher
+external AUROC in three of the six directions, with its largest improvement
+when trained on CICIDS2017 and tested on TON_IoT. Different collectors and feature
+semantics may affect transfer, and exact-triple grouping cannot establish
+host or session independence.
 
 ## Earlier checkpoint checker
 
