@@ -1,5 +1,7 @@
 # Reproduce the round-robin experiment
 
+> **Historical write workflow.** Use a separate working copy. The first command block replaces evidence. For read-only checks and fresh clones, follow the [current guide](../../docs/reproducibility.md).
+
 Use the repository's locked Python environment, original raw CSVs, saved aligned
 data, published split and historical Random Forest model. Run the following in
 PowerShell from the repository root. Set the checker path to its actual location.
