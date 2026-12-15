@@ -26,7 +26,8 @@ PUBLISHED = [ROOT / name for name in (
 )]
 
 
-def input_hashes():
+def input_hashes() -> dict[str, str]:
+    """Fingerprint the historical inputs used to freeze this experiment."""
     return {str(path.relative_to(ROOT).as_posix()): sha256(path)
             for path in [*ALIGNED_FILES, *PUBLISHED] if path.is_file()}
 
@@ -36,6 +37,12 @@ def exact_keys(matrix):
 
 
 def load_aligned(audit_raw=False):
+    required = list(ALIGNED_FILES)
+    if audit_raw:
+        required.extend(path for item in SOURCES for path in item["files"])
+    missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing inputs {missing}. See data/README.md")
     frames = []
     for config, path in zip(SOURCES, ALIGNED_FILES, strict=True):
         frame = pd.read_csv(path)
@@ -45,7 +52,7 @@ def load_aligned(audit_raw=False):
             start = 0
             columns = {*config["columns"], config["label"]}
             if not config["files"]:
-                raise FileNotFoundError(f"No raw inputs for {config['name']}")
+                raise FileNotFoundError(f"No raw inputs for {config['name']}. See data/README.md")
             for source in config["files"]:
                 source_row = 0
                 for chunk in pd.read_csv(source, chunksize=CHUNK,

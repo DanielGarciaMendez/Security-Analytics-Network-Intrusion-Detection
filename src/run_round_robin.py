@@ -27,10 +27,18 @@ FACTORIES = {
 }
 
 
-def verify_manifest():
+def verify_manifest(frozen_only: bool = False) -> None:
+    """For portable refits require aligned inputs and all splits, without coursework files."""
     manifest = json.loads((OUT / "splits/manifest.json").read_text())
-    if manifest["inputs"] != input_hashes():
-        raise ValueError("Published inputs differ from the frozen manifest")
+    expected = manifest["inputs"]
+    if frozen_only:
+        expected = {k: v for k, v in expected.items() if k.startswith("data/processed/aligned/")}
+        current = {k: sha256(ROOT / k) for k in expected if (ROOT / k).is_file()}
+    else:
+        current = input_hashes()
+    if expected != current:
+        changed = [key for key, value in expected.items() if current.get(key) != value]
+        raise ValueError(f"Missing or changed historical inputs {changed}. See docs/reproducibility.md")
     for name, expected in manifest["splits"].items():
         if sha256(OUT / "splits" / name) != expected:
             raise ValueError(f"Frozen split changed: {name}")
@@ -84,7 +92,7 @@ def verify_scores(path, cohorts, column, threshold):
     return result
 
 
-def run_one(algorithm, source, aligned, cohorts, development, replay):
+def run_one(algorithm, source, aligned, cohorts, development, replay, *, frozen_only=False):
     column, factory = FACTORIES[algorithm]
     tag = f"{SLUG[source]}_{algorithm}"
     model_path = OUT / f"models/{tag}.joblib"
@@ -106,7 +114,7 @@ def run_one(algorithm, source, aligned, cohorts, development, replay):
     if validation_stats["false_positive_rate"] > 0.05:
         raise ValueError(f"Validation FPR exceeded 5% for {tag}")
     historical = None
-    if tag == "unsw_rf":
+    if tag == "unsw_rf" and not frozen_only:
         historical = joblib.load(ROOT / "models/random_forest.joblib")["model"]
     with staged_file(score_path) as pending:
         max_difference = score(pending, model, threshold, cohorts, column, historical)
@@ -144,9 +152,12 @@ def run_one(algorithm, source, aligned, cohorts, development, replay):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("algorithm", choices=FACTORIES)
-    parser.add_argument("--replay", action="store_true", help="Refit and verify reproduced scores without publishing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay", action="store_true", help="Verify the original run including historical inputs")
+    mode.add_argument("--frozen", action="store_true", help="Verify refits from tracked aligned data and splits only")
     args = parser.parse_args()
-    verify_manifest()
+    replay = args.replay or args.frozen
+    verify_manifest(args.frozen)
     rows = load_aligned().set_index("row_id")
     expected = pd.read_csv(OUT / "splits/all_assignments.csv.gz", index_col="row_id")
     if (not expected.index.equals(rows.index) or not np.array_equal(rows.label, expected.label)
@@ -164,10 +175,13 @@ def main():
             (expected.dataset == source) & expected.split.isin(development))
         source_split = pd.read_csv(OUT / f"splits/{SLUG[source]}.csv.gz", index_col="row_id")
         pd.testing.assert_frame_equal(expected.loc[active, ["dataset", "label", "split"]], source_split)
-        reported.append(run_one(args.algorithm, source, rows, cohorts, development, args.replay))
-    verify_manifest()
-    if args.replay:
-        (OUT / f"metrics/replay_{args.algorithm}.json").write_text(json.dumps(reported, indent=2) + "\n")
+        reported.append(run_one(args.algorithm, source, rows, cohorts, development, replay,
+                                frozen_only=args.frozen))
+    verify_manifest(args.frozen)
+    if replay:
+        if reported != json.loads((OUT / f"metrics/replay_{args.algorithm}.json").read_text()):
+            raise ValueError("Replay differs from the archived score hashes or thresholds")
+        print("Verified all three saved runs")
 
 
 if __name__ == "__main__":
