@@ -1,5 +1,10 @@
 # Cross-Dataset Generalization of Machine Learning-Based Network Intrusion Detection Systems
 
+**Daniel Garcia Mendez**\
+University of Houston | COSC 4371: Security Analytics | Fall 2026
+
+**[Read the Full Research Paper (PDF)](docs/research_paper.pdf)**
+
 **How reliably do machine learning-based intrusion detection models generalize across heterogeneous network datasets?**
 
 Every model ranked attacks less reliably outside its training dataset. **AUROC fell in all 12 external evaluations.** The largest drop came from XGBoost trained on TON_IoT. Its AUROC fell from 0.9902 on held-out TON_IoT flows to 0.2338 on UNSW-NB15, where benign flows often scored higher than attacks.
@@ -74,4 +79,4 @@ python src/run_round_robin.py xgb --frozen
 
 [Dataset sources and raw files](data/README.md) · [Reproduction and checksums](docs/reproducibility.md) · [AI assistance](docs/ai_usage.md) · [Repository audit](docs/audit.md)
 
-The [October checkpoint PDF](archive/checkpoint/results_and_finish_plan.pdf) and [coursework instructions](archive/coursework.md) document earlier work. No final research paper was found. Use the December round-robin results above for the completed experiment.
+The [October checkpoint PDF](archive/checkpoint/results_and_finish_plan.pdf) and [coursework instructions](archive/coursework.md) document earlier work. The final paper reports the December round-robin experiment.
