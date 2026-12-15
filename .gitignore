@@ -16,3 +16,33 @@ models/
 
 # Isolated outputs and linked raw inputs for README reproduction verification
 results/reproduction/workspace/
+
+# Local state, credentials and intermediate exports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+.aws/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.joblib
+*.pkl
+*.tmp
+*.bak
+*.log
+*.pcap
+*.pcapng
+data/processed/
+results/round_robin/scores/.*
+results/round_robin/splits/*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

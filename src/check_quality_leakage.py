@@ -5,8 +5,7 @@ Run from the repository root (does NOT change raw CSVs):
   .\\.venv\\Scripts\\python.exe src\\check_quality_leakage.py --only all
 
 Outputs: results/audits/quality_*.txt and quality_summary.json.
-This checks the ORIGINAL dataset partitions, not the eventual model splits.
-The later train/validation/test leakage check must be rerun after splitting.
+
 """
 
 from __future__ import annotations
@@ -62,13 +61,7 @@ def diagnostics(df: pd.DataFrame, numeric_fields: list[str]) -> dict:
 
 
 def near_duplicate_candidates(df: pd.DataFrame, feature_cols: list[str], n: int) -> dict:
-    """A clearly defined, approximate NEAR-DUPLICATE SCREEN, not a proof.
 
-    A candidate pair must match proto/service/state/spkts/dpkts, have durations
-    rounded to 0.01 s in the same bin and total bytes rounded to nearest 100
-    in same bin, but differ on at least one full input feature.
-    Only run on a reproducible random subsample if full scan is expensive.
-    """
     must = ["proto", "service", "state", "spkts", "dpkts", "dur", "sbytes", "dbytes"]
     if not set(must).issubset(df.columns):
         return {"status": "unavailable", "reason": "Required comparison fields missing"}

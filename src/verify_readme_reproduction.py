@@ -104,8 +104,11 @@ def main():
         del model
     if tree_hashes[0] != tree_hashes[1]:
         raise AssertionError("Rebuilt fitted trees differ from the saved model")
-    old_checker = json.loads((ROOT / "results/checkpoint/checker_metrics.json").read_text())
-    new_checker = json.loads((workspace / "results/checkpoint/checker_metrics.json").read_text())
+    old_checker = json.loads((ROOT / "archive/checkpoint/checker_metrics.json").read_text())
+    rebuilt = workspace / "archive/checkpoint/checker_metrics.json"
+    if not rebuilt.exists():  # Pre-archive reproduction workspace
+        rebuilt = workspace / "results" / "checkpoint" / "checker_metrics.json"
+    new_checker = json.loads(rebuilt.read_text())
     printed_identical = old_checker == new_checker
     summary = {"status": "passed" if printed_identical else "completed_with_floating_point_differences",
                "verification_elapsed_seconds": perf_counter() - start,

@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results/checkpoint"
+OUT = ROOT / "archive/checkpoint"
 BASE = ROOT / "results/baseline"
 
 
@@ -79,7 +79,7 @@ def main():
         f"Python {meta['versions']['python']}; exact installed packages are recorded in results/baseline/environment.txt. Seeds: split/model=42, course bootstrap=0. Data download locations and file paths are documented in README.md; raw datasets are not committed.", "",
         "One command from repository root after installing dependencies and placing raw downloads:", "", "```powershell", ".\\.venv\\Scripts\\python.exe src\\run_checkpoint.py", "```", "",
         "It rebuilds the audit, aligned inputs, assignments, baseline scores, checker output and this report. This orchestration command is provided for reproduction; a full fresh-clone execution has not been performed in this session. Existing training/scoring and checker runs were executed separately. Source/score artifacts must be committed and pushed before the repository link contains the latest work.", "",
-        "## 4. Figure", "", "![Random Forest confusion matrix](../baseline/unsw_confusion_matrix.png)", "",
+        "## 4. Figure", "", "![Random Forest confusion matrix](../../results/baseline/unsw_confusion_matrix.png)", "",
         "Figure: Random Forest on the UNSW-NB15 official test set; 82,332 rows and 55.06% attacks. Cells show counts; rows are true labels and columns are predicted labels.", "",
         "At the validation-selected threshold, the baseline detects 20.84% of UNSW test attacks at a 10.92% false-positive rate, showing that even source-dataset operating performance differs from validation.", "",
         "## 5. Plan to finish", "", "### (a) Required elements", "",
@@ -142,7 +142,7 @@ def main():
         fig.text(.08, .12, "UNSW-NB15 official test: 82,332 rows; 55.06% attacks.\nAt the validation-selected threshold: recall 20.84%, FPR 10.92%.", fontsize=10)
         pdf.savefig(fig); plt.close(fig)
     old = (BASE / "baseline_report.md").read_text(encoding="utf-8")
-    old = re.sub(r"Point estimates below are preliminary\..*?Checker status: pending\.", "Course checker completed. Official metrics and 95% intervals are in checker_output.txt; the checkpoint-ready interpretation and plan are in ../checkpoint/results_and_finish_plan.md.", old)
+    old = re.sub(r"Point estimates below are preliminary\..*?Checker status: pending\.", "Course checker completed. Official metrics and 95% intervals are in checker_output.txt; the checkpoint-ready interpretation and plan are in ../../archive/checkpoint/results_and_finish_plan.md.", old)
     (BASE / "baseline_report.md").write_text(old, encoding="utf-8")
     artifact_checks_path = BASE / "artifact_checks.json"
     if artifact_checks_path.exists():

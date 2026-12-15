@@ -119,7 +119,7 @@ midsemester copies, and repository history did not establish those as an
 original prespecified pair. Both verdicts therefore remain pending. Once
 verified, the handout assigns Yes at or above the Yes difference, No at or
 below the No difference, and Undecided between them or for an unavailable
-change. [Repository finish plan](../checkpoint/finish_plan.md)
+change. [Repository finish plan](../../archive/checkpoint/finish_plan.md)
 
 The source test AUROC of 0.7833 shows substantially better ranking than random
 scoring on UNSW-NB15. On CICIDS2017, ranking fell to 0.5048, close to random.

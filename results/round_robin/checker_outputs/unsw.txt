@@ -1,0 +1,135 @@
+split.csv: 826476 rows. scores.csv: 1482820 rows, 3 value(s), 2 column(s).
+Values: UNSW-NB15 official test, CICIDS2017, TON_IoT
+
+Rows per dataset and split
+--------------------------
+   dataset      split   rows  positive  negative  positive %
+CICIDS2017       test 628974    126731    502243       20.15
+   TON_IoT       test  30104     22770      7334       75.64
+ UNSW-NB15      train  68048     35851     32197       52.68
+ UNSW-NB15 validation  17018      8961      8057       52.66
+ UNSW-NB15       test  82332     45332     37000       55.06
+
+Metrics per value and column (positive when score >= the threshold)
+-------------------------------------------------------------------
+Each value is followed by its 95% bootstrap interval in brackets.
+
+Value: UNSW-NB15 official test   Column: Random Forest
+  threshold                 0.942619
+  test rows                 82332
+  positive rows             45332 (55.06%)
+  negative rows             37000 (44.94%)
+  bootstrap resamples       1000
+  random-scorer AP          0.5506 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.7005 [0.6932, 0.7082]
+  recall                    0.2084 [0.2051, 0.2121]
+  false-positive rate       0.1092 [0.1061, 0.1122]
+  AP                        0.7530 [0.7488, 0.7570]
+  AUROC                     0.7833 [0.7797, 0.7866]
+
+Value: CICIDS2017   Column: Random Forest
+  threshold                 0.942619
+  test rows                 628974
+  positive rows             126731 (20.15%)
+  negative rows             502243 (79.85%)
+  bootstrap resamples       200
+  random-scorer AP          0.2015 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.3214 [0.3190, 0.3235]
+  recall                    0.2976 [0.2955, 0.2998]
+  false-positive rate       0.1586 [0.1576, 0.1597]
+  AP                        0.2727 [0.2705, 0.2747]
+  AUROC                     0.5096 [0.5079, 0.5111]
+
+Value: TON_IoT   Column: Random Forest
+  threshold                 0.942619
+  test rows                 30104
+  positive rows             22770 (75.64%)
+  negative rows             7334 (24.36%)
+  bootstrap resamples       1000
+  random-scorer AP          0.7564 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.9736 [0.9703, 0.9770]
+  recall                    0.3510 [0.3450, 0.3573]
+  false-positive rate       0.0296 [0.0256, 0.0332]
+  AP                        0.8199 [0.8152, 0.8240]
+  AUROC                     0.4816 [0.4749, 0.4882]
+
+Value: UNSW-NB15 official test   Column: XGBoost
+  threshold                 0.806925
+  test rows                 82332
+  positive rows             45332 (55.06%)
+  negative rows             37000 (44.94%)
+  bootstrap resamples       1000
+  random-scorer AP          0.5506 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.7080 [0.7003, 0.7159]
+  recall                    0.2045 [0.2009, 0.2080]
+  false-positive rate       0.1033 [0.1000, 0.1064]
+  AP                        0.6961 [0.6918, 0.7002]
+  AUROC                     0.6798 [0.6757, 0.6836]
+
+Value: CICIDS2017   Column: XGBoost
+  threshold                 0.806925
+  test rows                 628974
+  positive rows             126731 (20.15%)
+  negative rows             502243 (79.85%)
+  bootstrap resamples       200
+  random-scorer AP          0.2015 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.1796 [0.1780, 0.1809]
+  recall                    0.3358 [0.3332, 0.3385]
+  false-positive rate       0.3872 [0.3857, 0.3886]
+  AP                        0.2620 [0.2597, 0.2640]
+  AUROC                     0.5088 [0.5067, 0.5106]
+
+Value: TON_IoT   Column: XGBoost
+  threshold                 0.806925
+  test rows                 30104
+  positive rows             22770 (75.64%)
+  negative rows             7334 (24.36%)
+  bootstrap resamples       1000
+  random-scorer AP          0.7564 (equals the positive share)
+  random-scorer AUROC       0.5000
+  precision                 0.7151 [0.7082, 0.7225]
+  recall                    0.4748 [0.4684, 0.4812]
+  false-positive rate       0.5874 [0.5758, 0.5989]
+  AP                        0.8112 [0.8066, 0.8164]
+  AUROC                     0.4834 [0.4775, 0.4897]
+
+Results table: AUROC [95% interval] (copy into section 1(d))
+------------------------------------------------------------
+A one-class cell holds the metric the checker prints for it, named in parentheses.
+
+Column: Random Forest
+  UNSW-NB15 official test   0.7833 [0.7797, 0.7866]
+  CICIDS2017                0.5096 [0.5079, 0.5111]
+  TON_IoT                   0.4816 [0.4749, 0.4882]
+
+Column: XGBoost
+  UNSW-NB15 official test   0.6798 [0.6757, 0.6836]
+  CICIDS2017                0.5088 [0.5067, 0.5106]
+  TON_IoT                   0.4834 [0.4775, 0.4897]
+
+Difference from the baseline value 'UNSW-NB15 official test' (copy into section 1(e))
+-------------------------------------------------------------------------------------
+Difference = the value's metric minus the baseline value's metric in the same column.
+Direction of interest: lower. Change = the difference with its sign flipped, so a drop is positive.
+The verdict in section 1(e) compares the change with your yes and no differences.
+
+Column: Random Forest
+  CICIDS2017                difference -0.2737   change +0.2737 (AUROC)
+  TON_IoT                   difference -0.3017   change +0.3017 (AUROC)
+
+Column: XGBoost
+  CICIDS2017                difference -0.1710   change +0.1710 (AUROC)
+  TON_IoT                   difference -0.1964   change +0.1964 (AUROC)
+
+Warnings
+--------
+- value TON_IoT, column Random Forest: AUROC 0.4816 is below 0.5. The labels or the score direction may be inverted; check both before submitting.
+- value TON_IoT, column Random Forest: no better than a random scorer on AP or AUROC. Name this cell and give one reason below your results table in section 1(d).
+- value TON_IoT, column XGBoost: AUROC 0.4834 is below 0.5. The labels or the score direction may be inverted; check both before submitting.
+- value TON_IoT, column XGBoost: no better than a random scorer on AP or AUROC. Name this cell and give one reason below your results table in section 1(d).
+- No --errors given; the error sample was not checked.

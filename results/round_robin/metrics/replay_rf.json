@@ -1,0 +1,17 @@
+[
+  {
+    "name": "unsw_rf",
+    "scores_sha256": "2b9929a644a6b4d6b1076f46f5766b255c2bea523031e3a5406baa12bba947d3",
+    "threshold": 0.9426192528735631
+  },
+  {
+    "name": "cicids2017_rf",
+    "scores_sha256": "d38ed0b2c38cbdaaf5910b4372a81433a0c43f6bc2e9d65351addb5e2ce5e58e",
+    "threshold": 0.3941369047619048
+  },
+  {
+    "name": "ton_iot_rf",
+    "scores_sha256": "4fdf7aaa316eb022370c79418133cc840505a18a5e7abf8483dc11f411b6755b",
+    "threshold": 0.8181630515249328
+  }
+]

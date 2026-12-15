@@ -153,8 +153,7 @@ def render_report(dataset: str, purpose: str, records: list[dict], combined: boo
         lines += ["", f"  Binary interpretation : benign = {fmt(benign)} ({pct(benign, total)})"
                   f"; attacks = {fmt(attack)} ({pct(attack, total)})"]
         if dataset == "CICIDS2017":
-            lines += ["  Rule: BENIGN -> 0; every non-BENIGN attack name -> 1."
-                      " Review any unexpected/missing labels before modeling."]
+            lines += ["  Rule: BENIGN -> 0; every non-BENIGN attack name -> 1."]
         else:
             lines += ["  Rule: label 0 -> benign; label 1 -> attack."]
 
@@ -284,8 +283,7 @@ def write_overview(groups: dict[str, list[dict]]) -> None:
                  "  UNSW train : results/audits/unsw_nb15/unsw_train_audit.txt",
                  "  UNSW test  : results/audits/unsw_nb15/unsw_test_audit.txt",
                  "  CICIDS2017 : results/audits/cicids/cicids2017_audit.txt",
-                 "  TON_IoT    : results/audits/ton_iot/ton_iot_audit.txt",
-                 "", "See the separate quality_*.txt reports for cross-file overlap / inf / hosts."])
+                 "  TON_IoT    : results/audits/ton_iot/ton_iot_audit.txt",])
     (OUT / "audit_overview.txt").write_text("\n".join(text) + "\n", encoding="utf-8")
     pd.DataFrame(all_rows).to_csv(OUT / "audit_summary.csv", index=False, encoding="utf-8")
     with (OUT / "dataset_totals.txt").open("w", encoding="utf-8") as f:

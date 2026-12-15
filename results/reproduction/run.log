@@ -63,7 +63,7 @@ UNSW training: 175,341 records; benign=56,000; attack=119,341; invalid common fe
 UNSW official testing: 82,332 records; benign=37,000; attack=45,332; invalid common feature cells={'duration_seconds': 0, 'forward_packets': 0, 'backward_packets': 0}; output=data\processed\aligned\unsw_test.csv.gz
 CICIDS2017 eight days: 2,830,743 records; benign=2,273,097; attack=557,646; invalid common feature cells={'duration_seconds': 0, 'forward_packets': 0, 'backward_packets': 0}; output=data\processed\aligned\cicids2017.csv.gz
 TON_IoT network subset: 211,043 records; benign=50,000; attack=161,043; invalid common feature cells={'duration_seconds': 0, 'forward_packets': 0, 'backward_packets': 0}; output=data\processed\aligned\ton_iot.csv.gz
-Saved: D:\Projects\Security Analytics – Network Intrusion Detection\Security-Analytics-Network-Intrusion-Detection\results\reproduction\workspace\results\feature_alignment_summary.txt
+Saved: results\reproduction\workspace\results\feature_alignment_summary.txt
 Running create_checkpoint_splits.py
 Scanned UNSW-NB15 official test
 Scanned CICIDS2017
@@ -103,9 +103,9 @@ CICIDS2017       test 2830628  557646 2272982
   }
 }
 Running train_checkpoint_baseline.py
-D:\Projects\Security Analytics – Network Intrusion Detection\Security-Analytics-Network-Intrusion-Detection\results\reproduction\workspace\src\train_checkpoint_baseline.py:72: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+results\reproduction\workspace\src\train_checkpoint_baseline.py:72: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
   assignments = pd.read_csv(split_path).set_index("row_id", verify_integrity=True)
-D:\Projects\Security Analytics – Network Intrusion Detection\Security-Analytics-Network-Intrusion-Detection\results\reproduction\workspace\src\train_checkpoint_baseline.py:78: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+results\reproduction\workspace\src\train_checkpoint_baseline.py:78: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
   source = pd.read_csv(ALIGNED / "unsw_train.csv.gz").set_index("row_id", verify_integrity=True)
 Training Random Forest: 68,048 rows, ['duration_seconds', 'forward_packets', 'backward_packets']
 Training completed in 1.53 seconds

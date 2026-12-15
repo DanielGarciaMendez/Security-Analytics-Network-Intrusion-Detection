@@ -74,7 +74,7 @@ The complete command was executed successfully in an isolated source/output work
 
 ## 4. Figure
 
-![Random Forest confusion matrix](../baseline/unsw_confusion_matrix.png)
+![Random Forest confusion matrix](../../results/baseline/unsw_confusion_matrix.png)
 
 Figure: Random Forest on the UNSW-NB15 official test set; 82,332 rows and 55.06% attacks. Cells show counts; rows are true labels and columns are predicted labels.
 
