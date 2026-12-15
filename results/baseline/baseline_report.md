@@ -7,7 +7,7 @@ Features: duration_seconds, forward_packets, backward_packets. No scaling or imp
 
 Positive class: attack (1). Threshold: **0.9426192528735632**, selected only on validation using a 5% empirical false-positive cap. Validation FPR: 4.9895%; recall: 55.3175%.
 
-Course checker completed. Official metrics and 95% intervals are in checker_output.txt; the checkpoint-ready interpretation and plan are in ../checkpoint/results_and_finish_plan.md.
+Course checker completed. Official metrics and 95% intervals are in checker_output.txt; the checkpoint-ready interpretation and plan are in ../../archive/checkpoint/results_and_finish_plan.md.
 
 | Classifier | UNSW-NB15 official test AUROC | CICIDS2017 AUROC | TON_IoT AUROC |
 |---|---:|---:|---:|

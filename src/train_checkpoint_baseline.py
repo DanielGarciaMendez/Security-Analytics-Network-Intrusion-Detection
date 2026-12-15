@@ -72,13 +72,17 @@ def main():
     model_dir = ROOT / "models"
     model_dir.mkdir(exist_ok=True)
     split_path = ROOT / "split.csv.gz"
-    assignments = pd.read_csv(split_path).set_index("row_id", verify_integrity=True)
+    assignments = pd.read_csv(split_path).set_index("row_id")
+    if not assignments.index.is_unique:
+        raise ValueError("Duplicate split IDs")
     if not assignments.split.isin(["train", "validation", "test"]).all():
         raise ValueError("Unexpected split assignment")
     checks = json.loads((ROOT / "results/splits/leakage_checks.json").read_text())
     if any(checks["checks"].values()):
         raise ValueError("Saved leakage checks failed")
-    source = pd.read_csv(ALIGNED / "unsw_train.csv.gz").set_index("row_id", verify_integrity=True)
+    source = pd.read_csv(ALIGNED / "unsw_train.csv.gz").set_index("row_id")
+    if not source.index.is_unique:
+        raise ValueError("Duplicate UNSW training IDs")
     development = assignments[assignments.split != "test"]
     if set(development.dataset) != {"UNSW-NB15"}:
         raise ValueError("Only UNSW may supply development data")
@@ -166,7 +170,9 @@ def main():
     (OUT / "environment.txt").write_text(freeze.stdout, encoding="utf-8")
     command = [sys.executable, str(ROOT / "check_checkpoint.py"), "--split", str(split_path),
                "--scores", str(scores_path), "--threshold", repr(threshold)]
-    (OUT / "checker_command.txt").write_text(subprocess.list2cmdline(command) + "\n", encoding="utf-8")
+    portable = ["python", "check_checkpoint.py", "--split", split_path.name,
+                "--scores", scores_path.relative_to(ROOT).as_posix(), "--threshold", repr(threshold)]
+    (OUT / "checker_command.txt").write_text(subprocess.list2cmdline(portable) + "\n", encoding="utf-8")
     metadata["baseline_workflow_seconds"] = perf_counter() - started
     metadata["checker_status"] = "pending"
     if args.run_checker:
